@@ -46,7 +46,13 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
-pubspec.lock
-pubspec.yaml
-pubspec.lock
-pubspec.yaml
+
+# Release signing (NON caricare su GitHub)
+android/key.properties
+*.jks
+*.keystore
+
+# Local Android config & caches
+android/local.properties
+android/.gradle/
+android/.kotlin/

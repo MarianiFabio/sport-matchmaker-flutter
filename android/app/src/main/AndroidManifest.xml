@@ -1,9 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="sport_matchmaker"
+        android:label="Sport Matchmaker"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher">
         android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
