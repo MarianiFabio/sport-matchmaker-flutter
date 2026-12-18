@@ -17,14 +17,14 @@ USER =>= o { PLAYER, ORGANIZER }
 entity MATCH {
 }
 
-relationship REQUESTS_REGISTRATION {
+relationship JOIN_REQUEST {
 }
 relationship CREATES {
 }
 
 ' User -> Relationship -> Match Connections
-PLAYER -(0,N)- REQUESTS_REGISTRATION
-REQUESTS_REGISTRATION -(0,N)- MATCH
+PLAYER -(0,N)- JOIN_REQUEST
+JOIN_REQUEST -(0,N)- MATCH
 
 ORGANIZER -(1,N)- CREATES
 CREATES -(1,1)- MATCH
