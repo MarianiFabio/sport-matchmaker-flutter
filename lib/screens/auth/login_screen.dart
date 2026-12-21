@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../models/match_item.dart';
@@ -16,10 +17,8 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isSubmitting = false;
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _emailController =
-  TextEditingController(text: 'fabio@email.com');
-  final TextEditingController _passwordController =
-  TextEditingController(text: 'password123');
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   @override
   void dispose() {
@@ -177,9 +176,15 @@ class _LoginScreenState extends State<LoginScreen> {
                         ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
-                        : Text(_isLogin ? 'Sign In' : 'Sign Up', style: const TextStyle(fontSize: 16)),
+                        : Text(
+                      _isLogin ? 'Sign In' : 'Sign Up',
+                      style: const TextStyle(fontSize: 16),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -195,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         : 'Already have an account? Sign in',
                   ),
                 ),
-                if (_isLogin) ...[
+                if (kDebugMode && _isLogin) ...[
                   const Divider(height: 32),
                   const Text(
                     'Quick Demo Switch (Password: password123)',
