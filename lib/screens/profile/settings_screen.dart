@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../auth/login_screen.dart';
 import '../../models/match_item.dart';
+import '../../widgets/app_logo.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -173,6 +174,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
               setState(() => _darkMode = val);
               _syncSettings();
             },
+          ),
+          const Divider(),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Text(
+              'ABOUT',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.grey,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          const AboutListTile(
+            icon: Icon(Icons.info_outline),
+            applicationName: 'Sport Matchmaker',
+            applicationVersion: '1.0.0',
+            applicationIcon: AppLogo(size: 48, borderRadius: 10),
+            child: Text('About Sport Matchmaker'),
           ),
           const Divider(),
           const Padding(

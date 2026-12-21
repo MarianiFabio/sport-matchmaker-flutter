@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../models/match_item.dart';
+import '../../widgets/app_logo.dart';
 import 'match_detail_screen.dart';
 
 class MatchFeedScreen extends StatefulWidget {
@@ -708,13 +709,26 @@ class _MatchFeedScreenState extends State<MatchFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(
           children: [
-            const Text('Available Matches', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-            Text(
-              'Logged in as ${UserSession.fullName}',
-              style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+            const AppLogo(size: 32, borderRadius: 8),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Available Matches',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    'Logged in as ${UserSession.fullName}',
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

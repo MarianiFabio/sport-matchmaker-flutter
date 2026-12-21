@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../models/match_item.dart';
+import '../../widgets/app_logo.dart';
 import '../main_navigation_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -115,10 +116,8 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Icon(
-                  Icons.sports_soccer,
-                  size: 80,
-                  color: Colors.teal,
+                const Center(
+                  child: AppLogo(size: 88, borderRadius: 20),
                 ),
                 const SizedBox(height: 16),
                 Text(
